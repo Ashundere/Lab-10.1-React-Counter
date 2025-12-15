@@ -17,11 +17,14 @@ function App() {
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
 
+  
   const handleKeyDown = (event: KeyboardEvent) => {
     if (event.key === 'ArrowUp') {
       setCount((prevCount: number) => prevCount + step);
-    } else if (event.key === 'ArrowDown') {
+    } else if (event.key === 'ArrowDown' && (count >= step)) {
       setCount((prevCount: number) => prevCount - step);
+    } else if (event.key === 'ArrowDown' && !(count >= step)) {
+      alert("You cannot have a negative number!")
     }
   }
 
