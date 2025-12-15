@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect} from "react";
 import "./App.css";
 import AdvancedCounter from "./components/AdvancedCounter";
 
@@ -16,13 +16,21 @@ function App() {
   });
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
+
+  const handleKeyDown = (event: KeyboardEvent) => {
+    if (event.key === 'ArrowUp') {
+      setCount((prevCount: number) => prevCount + step);
+    } else if (event.key === 'ArrowDown') {
+      setCount((prevCount: number) => prevCount - step);
+    }
+  }
+
   useEffect(() => {
     const loadCount = () => {
       setLoading(true)
       try {
         if (savedCount.at(-1) != count) {
           setSavedCount((prevCount) => [...prevCount, count]);
-          console.log("useEffect:", savedCount);
         }
       } catch (err) {
         console.log("Error updating Count: ", err);
@@ -30,15 +38,27 @@ function App() {
           const loader = setTimeout(() =>{
       setLoading(false);
       }, 1000)
+
+      return () => {
+      clearTimeout(loader);
+    };
       }
     };
     loadCount();
   }, [count]);
 
   useEffect(() => {
-    console.log("Saved Count:", savedCount);
     localStorage.setItem("Count", JSON.stringify(savedCount))
   }, [savedCount]);
+
+  useEffect(() => {
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [handleKeyDown, step])
 
   return (
     <>
