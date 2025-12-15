@@ -7,13 +7,15 @@ const AdvancedCounter: React.FC<AdvancedCounterProps> = ({
   setSavedCount,
   step,
   setStep,
+  loading,
+  setLoading
 }) => {
   const handleDecrement = () => {
-    setCount(prevCount => count - step)
+    setCount(prevCount => prevCount - step)
   };
 
   const handleIncrement = () => {
-    setCount(prevCount => count + step)
+    setCount(prevCount => prevCount + step)
   };
 
   const handleStepChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -21,7 +23,11 @@ const AdvancedCounter: React.FC<AdvancedCounterProps> = ({
     setStep((prevStep) => parseInt(newStep));
   };
 
-  const handleReset = () => {}; //Have a map function to display the count history
+  const handleReset = () => {
+    setCount(prevCount => 0)
+    setSavedCount(prevCount => [0])
+    console.log("handle reset:", savedCount)
+  };
   return (
     <div className="advanced-counter">
       <h3>Counter</h3>
@@ -39,9 +45,10 @@ const AdvancedCounter: React.FC<AdvancedCounterProps> = ({
           onChange={handleStepChange}
         />
       </div>
+      {loading && <p>Loading count...</p>}
       <h3>Count History:</h3>
       {savedCount.map((count) => (
-        <span>{count}</span>
+        <div>{count}</div>
       ))}
     </div>
   );
